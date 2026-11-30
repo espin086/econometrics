@@ -123,3 +123,23 @@ def companion(a: Array) -> Array:
 def max_root(fit: VarFit) -> float:
     """Largest modulus of the companion matrix eigenvalues (< 1 means stable)."""
     return float(np.max(np.abs(np.linalg.eigvals(companion(fit.A)))))
+
+
+@dataclass(frozen=True)
+class StabilityReport:
+    """Companion roots of a VAR. ``moduli`` is sorted from largest to smallest; ``stable``
+    is True when every modulus is strictly below one (``max_root < 1``)."""
+
+    max_root: float
+    stable: bool
+    moduli: tuple[float, ...]
+
+
+def stability(fit: VarFit) -> StabilityReport:
+    """Stability condition of Lütkepohl (2005, 2.1.1): the VAR(p) is stable when every
+    eigenvalue of the companion matrix lies strictly inside the unit circle, equivalently
+    ``det(I - A_1 z - ... - A_p z^p) != 0`` for ``|z| <= 1``. An unstable VAR has impulse
+    responses that do not die out."""
+    moduli = np.sort(np.abs(np.linalg.eigvals(companion(fit.A))))[::-1]
+    largest = float(moduli[0])
+    return StabilityReport(largest, largest < 1.0, tuple(float(v) for v in moduli))

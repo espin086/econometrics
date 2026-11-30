@@ -1,8 +1,9 @@
-"""Recursive identification, impulse responses, FEVD and historical decomposition.
+"""Recursive and long-run identification, impulse responses, FEVD and historical decomposition.
 
 Recursive identification takes ``P = chol(Sigma_u)`` in the given column order (Lütkepohl
 2005, 2.3.2). For a block-exogenous fit the foreign block is ordered first, so ``P`` and every
 MA coefficient are block lower triangular and foreign responses to domestic shocks are zero.
+Long-run identification follows Blanchard and Quah (1989); sign restrictions are in ``sign.py``.
 """
 
 from __future__ import annotations
@@ -16,6 +17,21 @@ from econometrics.core.svar.estimate import VarFit
 def impact_matrix(sigma: Array) -> Array:
     """Lower-triangular ``P`` with ``P P' = Sigma``."""
     return np.linalg.cholesky(sigma)
+
+
+def long_run_impact(fit: VarFit, sigma: Array | None = None) -> Array:
+    """Blanchard and Quah (1989) impact matrix ``P = C(1)^{-1} chol(C(1) Sigma_u C(1)')``
+    with ``C(1) = (I - A_1 - ... - A_p)^{-1}``.
+
+    ``P P' = Sigma_u`` and the cumulative (long-run) responses ``C(1) P`` are lower
+    triangular: shock j has no long-run effect on variables ordered before j. Use on
+    stationary (differenced) series. ``sigma`` defaults to the ML covariance of the fit.
+    """
+    s = fit.sigma if sigma is None else sigma
+    c1 = np.linalg.inv(np.eye(fit.k) - fit.A.sum(axis=0))
+    lr = np.linalg.cholesky(c1 @ s @ c1.T)
+    out: Array = np.linalg.solve(c1, lr)
+    return out
 
 
 def ma_coefficients(a: Array, horizon: int) -> Array:

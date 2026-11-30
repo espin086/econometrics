@@ -69,6 +69,19 @@ def lag_regressor_index(k: int, m: int, variables: Sequence[int], lags: Sequence
     return [m + (lag - 1) * k + v for lag in lags for v in variables]
 
 
+def granger(fit: VarFit, cause: Sequence[int], effect: Sequence[int]) -> TestStat:
+    """Granger causality (Lütkepohl 2005, 3.6.1): Wald test that every lag of the ``cause``
+    variables is zero in the ``effect`` equations of an unrestricted VAR fit.
+
+    Chi-square with ``len(cause) * len(effect) * p`` df under the null that ``cause`` does
+    not Granger-cause ``effect``. Valid for stationary series; use ``lag_augmented_wald``
+    when the series may be integrated.
+    """
+    idx = lag_regressor_index(fit.k, fit.Phi.shape[1], cause, range(1, fit.p + 1))
+    res = wald_zero(fit, effect, idx)
+    return TestStat("Granger causality (Wald)", res.stat, res.df, res.pvalue)
+
+
 def lag_augmented_wald(
     y: Array,
     p: int,
