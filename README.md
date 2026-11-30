@@ -61,6 +61,23 @@ econometrics svar data/nicaragua.csv \
 records the input file's SHA-256, every setting and the package version, so a run can be
 repeated exactly.
 
+## Use it as a library
+
+Other projects install a tagged release and import the estimators. The package is not on PyPI
+(that name belongs to an unrelated project), so install from this repository:
+
+```bash
+pip install "econometrics[panel] @ git+https://github.com/espin086/econometrics@v0.2.0"
+```
+
+```python
+from econometrics.core.regression import regress
+from econometrics.core.panel import fit_panel
+from econometrics.core.svar.estimate import fit_block_var
+```
+
+`docs/PUBLIC_API.md` lists the importable modules and what may change between releases.
+
 ## FRED API key
 
 The key is looked up in this order:
