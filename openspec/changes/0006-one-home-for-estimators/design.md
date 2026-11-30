@@ -62,7 +62,7 @@ Removing or renaming one fails unless the major version in `__about__.py` also r
 
 Rejected: an `__all__`-only rule. It does not catch a removed function, only an unlisted one.
 
-Rejected: a flat `pyeconometrics.api` module re-exporting everything. It doubles every import
+Rejected: a flat `econometrics.api` module re-exporting everything. It doubles every import
 path and hides which module owns a function.
 
 ## Release on GitHub
