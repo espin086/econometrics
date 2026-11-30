@@ -2,14 +2,14 @@
 
 ## ADDED Requirements
 
-### Requirement: The package is named pyeconometrics
+### Requirement: The package is named econometrics
 
-The distribution, the import package and the console command SHALL all be `pyeconometrics`.
+The distribution, the import package and the console command SHALL all be `econometrics`.
 
 #### Scenario: One name everywhere
 - **WHEN** the built wheel is installed in a clean environment
-- **THEN** `pip show pyeconometrics` SHALL succeed, `import pyeconometrics` SHALL succeed, and
-  `pyeconometrics --version` SHALL print the version
+- **THEN** `pip show econometrics` SHALL succeed, `import econometrics` SHALL succeed, and
+  `econometrics --version` SHALL print the version
 
 #### Scenario: The old name is gone outside history
 - **WHEN** the repository is searched for `csuf-fullerton` and `csuf_fullerton`
@@ -27,7 +27,7 @@ install SHALL work without it.
 
 #### Scenario: Missing extra gives a fix
 - **WHEN** `fit_panel` is called and `linearmodels` is not installed
-- **THEN** it SHALL raise an error whose message contains `pyeconometrics[panel]`
+- **THEN** it SHALL raise an error whose message contains `econometrics[panel]`
 
 ### Requirement: Declared public surface
 

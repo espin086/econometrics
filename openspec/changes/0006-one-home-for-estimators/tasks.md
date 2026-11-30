@@ -5,17 +5,17 @@ Feature: [#25](https://github.com/espin086/econometrics/issues/25) (closed by th
 
 - [x] P1. Tracking issues #25 (feature) and #26 (plan).
 - [x] P2. Proposal, design and spec deltas (`shared-estimators`, `distribution`).
-- [x] P3. Name decided: `pyeconometrics`.
+- [x] P3. Name decided: `econometrics`.
 - [ ] P4. Maintainer decides the two remaining open decisions in `proposal.md` and merges the
   planning PR.
 
 Wave 0: rename, alone in its own PR so the diff is mechanical.
 
-- [ ] 0. Rename `csuf-fullerton` / `csuf_fullerton` to `pyeconometrics` with `scripts/rename.py`:
-  `src/pyeconometrics/`, `pyproject.toml` (name, script, wheel packages, version path),
+- [ ] 0. Rename `csuf-fullerton` / `csuf_fullerton` to `econometrics` with `scripts/rename.py`:
+  `src/econometrics/`, `pyproject.toml` (name, script, wheel packages, version path),
   workflows, Dockerfile, Makefile, docs, tests and agent files. Historical text (archived
   changes, changelog entries, issue links) keeps the old name. Proof:
-  `tests/test_packaging.py::test_distribution_import_and_command_are_pyeconometrics`,
+  `tests/test_packaging.py::test_distribution_import_and_command_are_econometrics`,
   `tests/test_packaging.py::test_no_old_name_outside_history`, and `make check` green.
 
 Wave 1: estimators with no dependency on each other's code.
