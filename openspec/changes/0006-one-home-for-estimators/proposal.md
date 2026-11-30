@@ -8,15 +8,15 @@ This is a planning-only change; code starts after the planning PR merges.
 ## Outcome
 
 ```
-pip install "csuf-fullerton @ git+https://github.com/espin086/econometrics@v0.2.0"
-pip install "csuf-fullerton[panel] @ git+https://github.com/espin086/econometrics@v0.2.0"
+pip install "pyeconometrics @ git+https://github.com/espin086/econometrics@v0.2.0"
+pip install "pyeconometrics[panel] @ git+https://github.com/espin086/econometrics@v0.2.0"
 ```
 
 ```python
-from csuf_fullerton.core.regression import regress
-from csuf_fullerton.core.panel import fit_panel, hausman
-from csuf_fullerton.core.did import did
-from csuf_fullerton.core.svar.estimate import fit_block_var
+from pyeconometrics.core.regression import regress
+from pyeconometrics.core.panel import fit_panel, hausman
+from pyeconometrics.core.did import did
+from pyeconometrics.core.svar.estimate import fit_block_var
 ```
 
 This package holds the one tested implementation of each estimator. Other projects install a
@@ -39,6 +39,11 @@ and no statement of which modules are public.
 
 ## What changes
 
+0. **The package is renamed from `csuf-fullerton` to `pyeconometrics`** before anything else
+   moves: distribution, import package (`src/pyeconometrics/`), console command, image name,
+   docs and tests. The name was free on PyPI on 2026-11-30; `econometrics`, `econkit` and
+   `pyecon` were taken. Nothing was ever released under the old name, so there is no alias and
+   no compatibility shim. #22 publishes under the new name.
 1. **Estimators move in.** New pure modules under `core/`: `regression`, `diagnostics`,
    `panel`, `iv`, `did`, `timeseries` (ARIMA, VECM). The kit's VAR additions that `core/svar`
    lacks (Granger test, sign restrictions, long-run impact, stability report) merge into
@@ -67,9 +72,7 @@ and no statement of which modules are public.
 
 ## Open decisions for the maintainer
 
-1. **Name.** The distribution is `csuf-fullerton` and the import is `csuf_fullerton`. Once
-   other projects import it, a rename breaks them. Decide before task 9 whether to keep the
-   name or rename (the repository is already `econometrics`). The plan assumes the name is kept.
+1. **Name. Decided 2026-11-30: `pyeconometrics`.** See "What changes", item 0.
 2. **`sobres` and PyPI.** `sobres` publishes to PyPI, and PyPI rejects an upload whose metadata
    has a direct URL dependency, in extras as well. So `sobres` can take this package as a
    normal dependency only after #22 puts it on PyPI. Until then a git install can only live in
