@@ -11,7 +11,7 @@ Feature: [#25](https://github.com/espin086/econometrics/issues/25) (closed by th
 
 Wave 0: rename, alone in its own PR so the diff is mechanical.
 
-- [ ] 0. Rename `csuf-fullerton` / `csuf_fullerton` to `econometrics` with `scripts/rename.py`:
+- [x] 0. Rename `csuf-fullerton` / `csuf_fullerton` to `econometrics` with `scripts/rename.py`:
   `src/econometrics/`, `pyproject.toml` (name, script, wheel packages, version path),
   workflows, Dockerfile, Makefile, docs, tests and agent files. Historical text (archived
   changes, changelog entries, issue links) keeps the old name. Proof:
@@ -57,7 +57,7 @@ Wave 4: surface and release.
 - [ ] 9. `docs/PUBLIC_API.md`, the snapshot and its test. Proof:
   `tests/test_public_api.py::test_snapshot_matches_code`,
   `::test_removed_name_needs_major_version`.
-- [ ] 10. Project URLs and changelog links point at this repository. Proof:
+- [x] 10. Project URLs and changelog links point at this repository. Proof:
   `tests/test_packaging.py::test_urls_name_this_repository`.
 - [ ] 11. `github` target in `release.yml` and `docs/RELEASING.md`. Proof:
   `tests/test_release_script.py::test_github_target_skips_publish_jobs`.

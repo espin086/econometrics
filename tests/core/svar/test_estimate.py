@@ -5,8 +5,8 @@ from __future__ import annotations
 import numpy as np
 from statsmodels.tsa.api import VAR
 
-from csuf_fullerton.core.svar.data import deterministic, lag_matrix, make_dataset
-from csuf_fullerton.core.svar.estimate import fit_block_var, fit_var, max_root
+from econometrics.core.svar.data import deterministic, lag_matrix, make_dataset
+from econometrics.core.svar.estimate import fit_block_var, fit_var, max_root
 from tests.core.svar.sim import block_dgp
 
 

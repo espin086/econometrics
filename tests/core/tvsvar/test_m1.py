@@ -5,11 +5,11 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from csuf_fullerton.core.svar.data import deterministic
-from csuf_fullerton.core.svar.estimate import fit_block_var
-from csuf_fullerton.core.svar.irf import irf
-from csuf_fullerton.core.tvsvar import m1
-from csuf_fullerton.core.tvsvar.simulate import TW_G, tw_dgp, tw_true_irf
+from econometrics.core.svar.data import deterministic
+from econometrics.core.svar.estimate import fit_block_var
+from econometrics.core.svar.irf import irf
+from econometrics.core.tvsvar import m1
+from econometrics.core.tvsvar.simulate import TW_G, tw_dgp, tw_true_irf
 
 SPEC = m1.TwSpec(3, 5, ("us", "cn"), ((1,), (2,)), 1, "interacted")
 
@@ -24,9 +24,11 @@ def test_constant_weights_reduce_to_constant_model(sim: tuple[np.ndarray, np.nda
     det = deterministic(len(y), True)
     for p in (1, 2):
         fit = m1.fit_tw(
-            SPEC.with_variant("constant")
-            if p == 1
-            else m1.TwSpec(3, 5, ("us", "cn"), ((1,), (2,)), 2, "constant"),
+            (
+                SPEC.with_variant("constant")
+                if p == 1
+                else m1.TwSpec(3, 5, ("us", "cn"), ((1,), (2,)), 2, "constant")
+            ),
             y,
             det,
             w,

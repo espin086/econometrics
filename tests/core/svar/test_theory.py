@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from csuf_fullerton.core.svar.theory import enumerate_specs, parse_theory, theory_grade
+from econometrics.core.svar.theory import enumerate_specs, parse_theory, theory_grade
 
 
 def _doc() -> dict[str, object]:

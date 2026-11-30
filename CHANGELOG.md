@@ -7,6 +7,11 @@ PyPI publishes that version (see `docs/RELEASING.md`).
 
 ## [Unreleased]
 
+### Changed
+
+- The package is renamed from `csuf-fullerton` to `econometrics`: the distribution, the import package and the command. Nothing was released under the old name, so there is no alias (#25, change 0006).
+- Project links point at `github.com/espin086/econometrics`.
+
 ### Added
 
 - `svar` command: block-exogenous SVAR (Cushman and Zha 1997) estimated block by block, recursive identification, bootstrap impulse-response bands that keep the restriction in every draw, FEVD, historical decomposition, Sims-corrected LR and lag-augmented Wald tests of the restriction, and a `run.json` audit record (#2, change 0002).
@@ -37,5 +42,5 @@ PyPI publishes that version (see `docs/RELEASING.md`).
   SemVer, Conventional Commits), Claude PR review, the shared Claude/Codex harness under
   `.claude/` and `.agents/`, and a `context-lake/` folder for non-code project context.
 
-[Unreleased]: https://github.com/espin086/template-python-cli/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/espin086/template-python-cli/releases/tag/v0.1.0
+[Unreleased]: https://github.com/espin086/econometrics/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/espin086/econometrics/releases/tag/v0.1.0

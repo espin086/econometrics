@@ -26,7 +26,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  IMAGE_NAME: espin086/csuf-fullerton
+  IMAGE_NAME: espin086/econometrics
 
 jobs:
   decide:
@@ -85,9 +85,9 @@ jobs:
           EXPECTED: ${{ needs.decide.outputs.version }}
         run: |
           ls -1 dist/
-          test -f "dist/csuf_fullerton-${EXPECTED}-py3-none-any.whl" \
+          test -f "dist/econometrics-${EXPECTED}-py3-none-any.whl" \
             || { echo "::error::No wheel for expected version ${EXPECTED}"; exit 1; }
-          test -f "dist/csuf_fullerton-${EXPECTED}.tar.gz" \
+          test -f "dist/econometrics-${EXPECTED}.tar.gz" \
             || { echo "::error::No sdist for expected version ${EXPECTED}"; exit 1; }
       - uses: actions/upload-artifact@v7
         with:
@@ -104,7 +104,7 @@ jobs:
     # in repo settings to turn every publish into an approval gate.
     environment:
       name: ${{ needs.decide.outputs.target }}
-      url: ${{ needs.decide.outputs.target == 'pypi' && format('https://pypi.org/project/csuf-fullerton/{0}/', needs.decide.outputs.version) || format('https://test.pypi.org/project/csuf-fullerton/{0}/', needs.decide.outputs.version) }}
+      url: ${{ needs.decide.outputs.target == 'pypi' && format('https://pypi.org/project/econometrics/{0}/', needs.decide.outputs.version) || format('https://test.pypi.org/project/econometrics/{0}/', needs.decide.outputs.version) }}
     permissions:
       id-token: write
     steps:
@@ -209,5 +209,5 @@ jobs:
             echo "### No release"
             echo ""
             echo "Version \`${{ needs.decide.outputs.version }}\` already exists on the index (or RELEASE_ENABLED is not true)."
-            echo "Bump \`src/csuf_fullerton/__about__.py\` and add a \`CHANGELOG.md\` entry to publish."
+            echo "Bump \`src/econometrics/__about__.py\` and add a \`CHANGELOG.md\` entry to publish."
           } >> "$GITHUB_STEP_SUMMARY"

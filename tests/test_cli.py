@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from typer.testing import CliRunner
 
-from csuf_fullerton import __version__
-from csuf_fullerton.cli.main import app
+from econometrics import __version__
+from econometrics.cli.main import app
 
 runner = CliRunner()
 

@@ -8,13 +8,13 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from csuf_fullerton.cli.main import app
+from econometrics.cli.main import app
 
 KEY = "zq" * 16  # fake 32-character key, built at runtime so secret scanners skip it
 
 
 def test_key_not_written_to_outputs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    from csuf_fullerton.data.adapters import fred, imf
+    from econometrics.data.adapters import fred, imf
 
     monkeypatch.setenv("FRED_API_KEY", KEY)
     seen: list[str | None] = []

@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import numpy as np
 
-from csuf_fullerton.core.svar.data import deterministic
-from csuf_fullerton.core.svar.direction import direct_lingam, direction, order_agreement
-from csuf_fullerton.core.svar.estimate import fit_var
+from econometrics.core.svar.data import deterministic
+from econometrics.core.svar.direction import direct_lingam, direction, order_agreement
+from econometrics.core.svar.estimate import fit_var
 from tests.core.svar.sim import block_dgp
 
 

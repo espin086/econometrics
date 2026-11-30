@@ -5,9 +5,9 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from csuf_fullerton.core.svar.data import deterministic
-from csuf_fullerton.core.svar.estimate import fit_var
-from csuf_fullerton.core.svar.tests import (
+from econometrics.core.svar.data import deterministic
+from econometrics.core.svar.estimate import fit_var
+from econometrics.core.svar.tests import (
     bootstrap_block_wald,
     holm,
     instantaneous_block,

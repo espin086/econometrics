@@ -5,10 +5,10 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from csuf_fullerton.core.replication.run import m3_parity_kalman
-from csuf_fullerton.core.tvsvar import m3
-from csuf_fullerton.core.tvsvar.precision import draw_states
-from csuf_fullerton.core.tvsvar.simulate import tvp_dgp
+from econometrics.core.replication.run import m3_parity_kalman
+from econometrics.core.tvsvar import m3
+from econometrics.core.tvsvar.precision import draw_states
+from econometrics.core.tvsvar.simulate import tvp_dgp
 
 
 @pytest.fixture(scope="module")

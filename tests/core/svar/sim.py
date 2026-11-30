@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from csuf_fullerton.core.svar.data import Dataset
+from econometrics.core.svar.data import Dataset
 
 NAMES = ("f1", "f2", "d1", "d2", "d3")
 

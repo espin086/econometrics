@@ -1,4 +1,4 @@
-"""Every csuf-fullerton command in QUICKSTART.md parses against the real CLI (task 14)."""
+"""Every econometrics command in QUICKSTART.md parses against the real CLI (task 14)."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 import typer
 
-from csuf_fullerton.cli.main import app
+from econometrics.cli.main import app
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -20,15 +20,15 @@ def _commands() -> list[str]:
         ln.split("#")[0].strip()
         for b in blocks
         for ln in b.splitlines()
-        if ln.strip().startswith("csuf-fullerton ")
+        if ln.strip().startswith("econometrics ")
     ]
 
 
 def test_quickstart_has_commands() -> None:
     cmds = _commands()
-    assert any(c.startswith("csuf-fullerton tvsvar") for c in cmds)
-    assert any(c.startswith("csuf-fullerton svar") for c in cmds)
-    assert any(c.startswith("csuf-fullerton replicate") for c in cmds)
+    assert any(c.startswith("econometrics tvsvar") for c in cmds)
+    assert any(c.startswith("econometrics svar") for c in cmds)
+    assert any(c.startswith("econometrics replicate") for c in cmds)
 
 
 @pytest.mark.parametrize("cmd", _commands())

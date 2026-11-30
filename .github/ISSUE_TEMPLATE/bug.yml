@@ -6,7 +6,7 @@ body:
     id: version
     attributes:
       label: Version
-      description: Output of `csuf-fullerton --version`
+      description: Output of `econometrics --version`
     validations:
       required: true
   - type: textarea

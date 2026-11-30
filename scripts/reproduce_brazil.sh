@@ -7,8 +7,8 @@
 #   .venv/bin/python scripts/compare_outputs.py reports/brazil/outputs results/brazil
 set -euo pipefail
 OUT="${1:-results/brazil}"
-CLI="${CLI:-csuf-fullerton}"
-command -v "$CLI" >/dev/null 2>&1 || CLI=.venv/bin/csuf-fullerton
+CLI="${CLI:-econometrics}"
+command -v "$CLI" >/dev/null 2>&1 || CLI=.venv/bin/econometrics
 DATA=data/brazil.csv
 TRADE=data/brazil_trade.csv
 THEORY=examples/brazil/theory.toml

@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import numpy as np
 
-from csuf_fullerton.core.svar.data import deterministic
-from csuf_fullerton.core.svar.report import screen_markdown
-from csuf_fullerton.core.svar.screening import ScreenConfig, screen
-from csuf_fullerton.core.svar.tests import lag_augmented_wald
-from csuf_fullerton.core.svar.theory import parse_theory
+from econometrics.core.svar.data import deterministic
+from econometrics.core.svar.report import screen_markdown
+from econometrics.core.svar.screening import ScreenConfig, screen
+from econometrics.core.svar.tests import lag_augmented_wald
+from econometrics.core.svar.theory import parse_theory
 from tests.core.svar.sim import block_dgp, theory_doc
 
 FAST = ScreenConfig(max_lags=3, wald_draws=49, lingam_draws=10)

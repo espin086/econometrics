@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import numpy as np
 
-from csuf_fullerton.core.svar.bootstrap import bootstrap_irf, refit, simulate
-from csuf_fullerton.core.svar.data import deterministic
-from csuf_fullerton.core.svar.estimate import fit_block_var
-from csuf_fullerton.core.svar.irf import irf
+from econometrics.core.svar.bootstrap import bootstrap_irf, refit, simulate
+from econometrics.core.svar.data import deterministic
+from econometrics.core.svar.estimate import fit_block_var
+from econometrics.core.svar.irf import irf
 from tests.core.svar.sim import block_dgp, true_irf
 
 

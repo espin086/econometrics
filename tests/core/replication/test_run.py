@@ -7,14 +7,14 @@ from pathlib import Path
 
 import pytest
 
-from csuf_fullerton.core.replication.cases import (
+from econometrics.core.replication.cases import (
     Case,
     check_metric,
     evaluate,
     parse_case,
     registry_gaps,
 )
-from csuf_fullerton.core.replication.run import FUNCTIONS, run_case
+from econometrics.core.replication.run import FUNCTIONS, run_case
 
 ROOT = Path(__file__).resolve().parents[3]
 CASES = sorted((ROOT / "replication" / "cases").glob("*.toml"))
@@ -113,7 +113,7 @@ def test_fast_data_cases_pass(case_id: str) -> None:
 
 
 def test_simulation_functions_small() -> None:
-    from csuf_fullerton.core.replication import run
+    from econometrics.core.replication import run
 
     assert (
         run.m0_sim_break({}, {"reps": 1, "n": 200, "draws": 9, "scale": 2.0}, 1)["rejection_rate"]

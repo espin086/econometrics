@@ -10,8 +10,8 @@ import pandas as pd
 import pytest
 from typer.testing import CliRunner
 
-from csuf_fullerton.cli.main import app
-from csuf_fullerton.core.tvsvar.simulate import tw_dgp, tw_weights
+from econometrics.cli.main import app
+from econometrics.core.tvsvar.simulate import tw_dgp, tw_weights
 
 runner = CliRunner()
 NAMES = ["g", "us", "cn", "d1", "d2"]
@@ -250,7 +250,7 @@ def test_hash_mismatch_fails(tmp_path: Path) -> None:
 
 
 def test_trade_weights_command(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    from csuf_fullerton.data.adapters import imf
+    from econometrics.data.adapters import imf
 
     rows = []
     for yr in ("2000", "2001"):

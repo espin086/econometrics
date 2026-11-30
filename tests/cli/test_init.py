@@ -10,8 +10,8 @@ import pytest
 from keyring.backend import KeyringBackend
 from typer.testing import CliRunner
 
-from csuf_fullerton.cli.main import app
-from csuf_fullerton.data import credentials
+from econometrics.cli.main import app
+from econometrics.data import credentials
 
 KEY = "ab12" * 8  # fake fixture, built at runtime so secret scanners skip it
 runner = CliRunner()

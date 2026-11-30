@@ -6,8 +6,8 @@
 #   .venv/bin/python scripts/compare_outputs.py reports/nicaragua/outputs results/nicaragua
 set -euo pipefail
 OUT="${1:-results/nicaragua}"
-CLI="${CLI:-csuf-fullerton}"
-command -v "$CLI" >/dev/null 2>&1 || CLI=.venv/bin/csuf-fullerton
+CLI="${CLI:-econometrics}"
+command -v "$CLI" >/dev/null 2>&1 || CLI=.venv/bin/econometrics
 DATA=data/nicaragua.csv
 THEORY=examples/nicaragua/theory.toml
 if [[ "${FETCH:-0}" == "1" ]]; then

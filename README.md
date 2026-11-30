@@ -1,4 +1,4 @@
-# csuf-fullerton
+# econometrics
 
 Block-exogenous structural VARs for small open economies, with a screen that decides which
 variables can be treated as exogenous before the SVAR is estimated.
@@ -16,13 +16,13 @@ from code.
 
 | Command | What it answers |
 |---|---|
-| `csuf-fullerton init` | Stores your FRED API key securely (OS keychain, or a `0600` file) |
-| `csuf-fullerton fetch` | Downloads FRED and IMF series from a recipe into one aligned CSV |
-| `csuf-fullerton screen` | Which variables are exogenous to the domestic economy, judged by theory and by the data, across every candidate split |
-| `csuf-fullerton svar` | Impulse responses, variance decompositions and the block-exogeneity tests for the split you choose |
-| `csuf-fullerton trade-weights` | Annual exports plus imports by partner (IMF IMTS) for trade weights |
-| `csuf-fullerton tvsvar` | Time-varying SVARs: stability tests (M0), trade-weighted SVAR (M1), kernel SVAR (M2), TVP-VAR with stochastic volatility (M3) |
-| `csuf-fullerton replicate` | The evaluation suite: every estimator against simulated known answers, reference software and published results |
+| `econometrics init` | Stores your FRED API key securely (OS keychain, or a `0600` file) |
+| `econometrics fetch` | Downloads FRED and IMF series from a recipe into one aligned CSV |
+| `econometrics screen` | Which variables are exogenous to the domestic economy, judged by theory and by the data, across every candidate split |
+| `econometrics svar` | Impulse responses, variance decompositions and the block-exogeneity tests for the split you choose |
+| `econometrics trade-weights` | Annual exports plus imports by partner (IMF IMTS) for trade weights |
+| `econometrics tvsvar` | Time-varying SVARs: stability tests (M0), trade-weighted SVAR (M1), kernel SVAR (M2), TVP-VAR with stochastic volatility (M3) |
+| `econometrics replicate` | The evaluation suite: every estimator against simulated known answers, reference software and published results |
 
 ### The screen, in one paragraph
 
@@ -47,11 +47,11 @@ Design and sources: `openspec/changes/0004-exogeneity-screening/design.md`.
 
 ```
 make install                  # venv + editable install + dev tools
-.venv/bin/csuf-fullerton init # optional; paste a key from https://fred.stlouisfed.org/docs/api/api_key.html
+.venv/bin/econometrics init # optional; paste a key from https://fred.stlouisfed.org/docs/api/api_key.html
 
-csuf-fullerton fetch examples/nicaragua/data.toml --out data/nicaragua.csv
-csuf-fullerton screen data/nicaragua.csv examples/nicaragua/theory.toml --out results/screen
-csuf-fullerton svar data/nicaragua.csv \
+econometrics fetch examples/nicaragua/data.toml --out data/nicaragua.csv
+econometrics screen data/nicaragua.csv examples/nicaragua/theory.toml --out results/screen
+econometrics svar data/nicaragua.csv \
   --foreign ffr,us_ip,commodity,ni_er --domestic ni_ip,ni_cpi,ni_m2 \
   --lags 4 --seasonal --dmax 2 --draws 1000 --bands hall --out results/svar
 ```
@@ -66,8 +66,8 @@ repeated exactly.
 The key is looked up in this order:
 
 1. `FRED_API_KEY` environment variable
-2. OS keychain (service `csuf-fullerton`), written by `csuf-fullerton init`
-3. `~/.config/csuf-fullerton/credentials.toml`, mode `0600`, written by `init --file` or when
+2. OS keychain (service `econometrics`), written by `econometrics init`
+3. `~/.config/econometrics/credentials.toml`, mode `0600`, written by `init --file` or when
    no keychain is available
 
 `init` reads the key with a hidden prompt and never prints it; `init --check` makes one FRED
@@ -88,12 +88,12 @@ Copy `examples/nicaragua/`, then edit:
 ## Layout
 
 ```
-src/csuf_fullerton/core/svar/  estimator, tests, screening, report text (pure, no I/O)
-src/csuf_fullerton/core/tvsvar/  time-varying models M0 to M3, trade weights, simulations
-src/csuf_fullerton/core/replication/  replication cases and their functions
-src/csuf_fullerton/core/recipe.py  data recipe parsing and alignment
-src/csuf_fullerton/data/       FRED and IMF drivers, credential storage
-src/csuf_fullerton/cli/        Typer commands and matplotlib figures
+src/econometrics/core/svar/  estimator, tests, screening, report text (pure, no I/O)
+src/econometrics/core/tvsvar/  time-varying models M0 to M3, trade weights, simulations
+src/econometrics/core/replication/  replication cases and their functions
+src/econometrics/core/recipe.py  data recipe parsing and alignment
+src/econometrics/data/       FRED and IMF drivers, credential storage
+src/econometrics/cli/        Typer commands and matplotlib figures
 examples/{nicaragua,brazil}/   data recipes and theory files
 reports/{nicaragua,brazil}/    reports and committed outputs
 replication/                   cases, pinned fixtures and the scripts that make them

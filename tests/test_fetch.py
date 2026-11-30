@@ -9,9 +9,9 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from csuf_fullerton.cli.main import app
-from csuf_fullerton.core.recipe import assemble, month_range, parse_recipe
-from csuf_fullerton.data.adapters import imf
+from econometrics.cli.main import app
+from econometrics.core.recipe import assemble, month_range, parse_recipe
+from econometrics.data.adapters import imf
 
 RECIPE = {
     "meta": {"frequency": "M", "start": "2000-01", "end": "2000-03"},
@@ -23,11 +23,11 @@ RECIPE = {
 
 
 def test_transforms_recorded(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    from csuf_fullerton.data.adapters import fred
+    from econometrics.data.adapters import fred
 
     monkeypatch.setenv("FRED_API_KEY", "")
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
-    monkeypatch.setattr("csuf_fullerton.data.credentials._keyring_usable", lambda: False)
+    monkeypatch.setattr("econometrics.data.credentials._keyring_usable", lambda: False)
     monkeypatch.setattr(
         fred, "fetch_series", lambda *a, **k: {"2000-01-01": math.e, "2000-02-01": 1.0}
     )
@@ -78,6 +78,6 @@ def test_imf_select_series_requires_unique_match() -> None:
 
 @pytest.mark.network
 def test_live_fred_keyless() -> None:
-    from csuf_fullerton.data.adapters import fred
+    from econometrics.data.adapters import fred
 
     assert len(fred.fetch_series("FEDFUNDS", None)) > 500

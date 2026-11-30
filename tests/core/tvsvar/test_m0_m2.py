@@ -5,11 +5,11 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from csuf_fullerton.core.svar.data import deterministic
-from csuf_fullerton.core.svar.estimate import fit_block_var
-from csuf_fullerton.core.svar.irf import irf
-from csuf_fullerton.core.tvsvar import m0, m2
-from csuf_fullerton.core.tvsvar.simulate import TW_G, kernel_dgp, tw_dgp
+from econometrics.core.svar.data import deterministic
+from econometrics.core.svar.estimate import fit_block_var
+from econometrics.core.svar.irf import irf
+from econometrics.core.tvsvar import m0, m2
+from econometrics.core.tvsvar.simulate import TW_G, kernel_dgp, tw_dgp
 
 
 def test_sup_lr_detects_drift_and_chow_reports_date() -> None:
