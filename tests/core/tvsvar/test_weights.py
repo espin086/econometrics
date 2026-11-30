@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from csuf_fullerton.core.tvsvar.weights import annual_shares, monthly, required_years, smooth
+from econometrics.core.tvsvar.weights import annual_shares, monthly, required_years, smooth
 
 TRADE = {
     **{("world", y): 100.0 for y in range(2000, 2006)},

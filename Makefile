@@ -17,7 +17,7 @@ build:
 	python -m build && twine check --strict dist/*
 
 docker:
-	docker build -t espin086/csuf-fullerton:local . && docker run --rm espin086/csuf-fullerton:local --version
+	docker build -t espin086/econometrics:local . && docker run --rm espin086/econometrics:local --version
 
 audit:
 	pip freeze --exclude-editable > requirements-audit.txt && pip-audit --strict -r requirements-audit.txt
@@ -30,10 +30,10 @@ harness:
 
 # Replication suite (change 0005). Fast runs in `make check`; full is manual or workflow_dispatch.
 replicate:
-	csuf-fullerton replicate --suite fast --out results/replication
+	econometrics replicate --suite fast --out results/replication
 
 replicate-full:
-	csuf-fullerton replicate --suite full --out results/replication-full
+	econometrics replicate --suite full --out results/replication-full
 
 # Secret scanning: git history, then the working tree including uncommitted data and results.
 SCAN_DIRS = src tests data reports replication examples scripts docs openspec context-lake

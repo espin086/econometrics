@@ -26,7 +26,7 @@ draw: foreign variables never respond to domestic shocks.
 2. For `m1` and the M2 weight comparison, an annual trade table:
 
 ```
-csuf-fullerton trade-weights --country BRA --partners us=USA,cn=CHN --out data/brazil_trade.csv
+econometrics trade-weights --country BRA --partners us=USA,cn=CHN --out data/brazil_trade.csv
 ```
 
 This downloads goods exports (FOB) plus imports (CIF) by partner from the IMF IMTS dataflow,
@@ -81,10 +81,10 @@ hashes and every setting.
 ## `replicate`
 
 ```
-csuf-fullerton replicate --list                 # cases, and a check that every model has all three kinds
-csuf-fullerton replicate --suite fast           # runs in make check and CI, about a minute
-csuf-fullerton replicate --suite full           # adds the Monte Carlo and long MCMC cases
-csuf-fullerton replicate --case m3-primiceri-2005
+econometrics replicate --list                 # cases, and a check that every model has all three kinds
+econometrics replicate --suite fast           # runs in make check and CI, about a minute
+econometrics replicate --suite full           # adds the Monte Carlo and long MCMC cases
+econometrics replicate --case m3-primiceri-2005
 ```
 
 Each case in `replication/cases/*.toml` pins its data by SHA-256, names its source, and states

@@ -1,6 +1,6 @@
 # Which variables are exogenous to Nicaragua? A theory-plus-data screen before the SVAR
 
-Prepared 2026-10-14 with `csuf-fullerton` (change 0004). Every number below is produced by the
+Prepared 2026-10-14 with `econometrics` (change 0004). Every number below is produced by the
 commands in section 8 from `data/nicaragua.csv`; the full machine output is in `outputs/`.
 
 ## 1. Answer first
@@ -187,11 +187,11 @@ is not robust (6 of 15), another sign that p = 1 is too short.
 ## 8. Reproduce
 
 ```
-csuf-fullerton init                     # optional, stores a FRED key; keyless CSV also works
-csuf-fullerton fetch examples/nicaragua/data.toml --out data/nicaragua.csv
-csuf-fullerton screen data/nicaragua.csv examples/nicaragua/theory.toml --max-lags 4 --out results/screen
-csuf-fullerton screen data/nicaragua.csv examples/nicaragua/theory.toml --lags 4 --out results/screen_p4
-csuf-fullerton svar data/nicaragua.csv --foreign ffr,us_ip,commodity,ni_er \
+econometrics init                     # optional, stores a FRED key; keyless CSV also works
+econometrics fetch examples/nicaragua/data.toml --out data/nicaragua.csv
+econometrics screen data/nicaragua.csv examples/nicaragua/theory.toml --max-lags 4 --out results/screen
+econometrics screen data/nicaragua.csv examples/nicaragua/theory.toml --lags 4 --out results/screen_p4
+econometrics svar data/nicaragua.csv --foreign ffr,us_ip,commodity,ni_er \
   --domestic ni_ip,ni_cpi,ni_m2 --lags 4 --seasonal --dmax 2 --draws 1000 --bands hall \
   --out results/svar_recommended_p4
 ```

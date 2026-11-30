@@ -1,6 +1,6 @@
 # How Brazil's response to foreign shocks changed as China replaced the United States
 
-Prepared 2026-10-14 with `csuf-fullerton` (change 0005). Every number below comes from the
+Prepared 2026-10-14 with `econometrics` (change 0005). Every number below comes from the
 commands in section 9, run on `data/brazil.csv` and `data/brazil_trade.csv`; the full machine
 output is in `outputs/`. `make brazil-check` rebuilds it and compares.
 
@@ -191,7 +191,7 @@ the latter.
 make brazil-check                                     # rebuild everything and compare
 bash scripts/reproduce_brazil.sh results/brazil       # rebuild only
 FETCH=1 bash scripts/reproduce_brazil.sh              # re-download data first (numbers may move)
-csuf-fullerton replicate --suite fast                 # the estimator checks behind these results
+econometrics replicate --suite fast                 # the estimator checks behind these results
 ```
 
 Step-by-step commands are in `QUICKSTART.md`, section 3. Before any number here was produced,

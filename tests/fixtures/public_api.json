@@ -1,0 +1,134 @@
+{
+  "major": 0,
+  "modules": {
+    "econometrics.core.regression": [
+      "DiscreteFit",
+      "Regression",
+      "Term",
+      "discrete_choice",
+      "fgls",
+      "gls",
+      "newey_west_lags",
+      "regress",
+      "vif_table"
+    ],
+    "econometrics.core.diagnostics": [
+      "ALPHA",
+      "Battery",
+      "CONSEQUENCES",
+      "Influence",
+      "JohansenResult",
+      "OrderResult",
+      "Stationarity",
+      "TestResult",
+      "arch_lm",
+      "breusch_godfrey",
+      "breusch_pagan",
+      "cooks_distance",
+      "durbin_watson",
+      "engle_granger",
+      "integration_order",
+      "jarque_bera",
+      "johansen_rank",
+      "linear_battery",
+      "ljung_box",
+      "phillips_perron",
+      "reset",
+      "result",
+      "stationarity",
+      "white"
+    ],
+    "econometrics.core.panel": [
+      "PanelComparison",
+      "PanelFit",
+      "compare",
+      "fit_panel",
+      "hausman",
+      "mundlak",
+      "pesaran_cd",
+      "wooldridge_serial"
+    ],
+    "econometrics.core.iv": [
+      "IVResult",
+      "SystemResult",
+      "iv_regress",
+      "three_sls"
+    ],
+    "econometrics.core.did": [
+      "DidResult",
+      "EventStudy",
+      "RDResult",
+      "did",
+      "event_study",
+      "rd_sharp"
+    ],
+    "econometrics.core.timeseries": [
+      "ArimaFit",
+      "VecmFit",
+      "fit_arima",
+      "fit_vecm"
+    ],
+    "econometrics.core.svar.data": [
+      "Dataset",
+      "deterministic",
+      "lag_matrix",
+      "make_dataset"
+    ],
+    "econometrics.core.svar.estimate": [
+      "StabilityReport",
+      "VarFit",
+      "companion",
+      "fit_block_var",
+      "fit_var",
+      "max_root",
+      "stability"
+    ],
+    "econometrics.core.svar.irf": [
+      "fevd",
+      "historical_decomposition",
+      "impact_matrix",
+      "irf",
+      "long_run_impact",
+      "ma_coefficients"
+    ],
+    "econometrics.core.svar.sign": [
+      "SignResult",
+      "sign_restrictions"
+    ],
+    "econometrics.core.svar.bootstrap": [
+      "Bands",
+      "bootstrap_irf",
+      "refit",
+      "simulate"
+    ],
+    "econometrics.core.svar.tests": [
+      "Criteria",
+      "TestStat",
+      "bootstrap_block_wald",
+      "criteria",
+      "granger",
+      "holm",
+      "instantaneous_block",
+      "instantaneous_pair",
+      "lag_augmented_wald",
+      "lag_regressor_index",
+      "lr_block_exogeneity",
+      "portmanteau",
+      "select_lags",
+      "wald_zero"
+    ],
+    "econometrics.core.svar.unitroot": [
+      "JohansenResult",
+      "OrderResult",
+      "WeakExogeneity",
+      "integration_order",
+      "johansen_rank",
+      "weak_exogeneity"
+    ],
+    "econometrics.core.svar.model": [
+      "SvarResult",
+      "SvarSettings",
+      "estimate_svar"
+    ]
+  }
+}

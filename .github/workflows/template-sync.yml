@@ -25,7 +25,7 @@ jobs:
         with:
           source_repo_path: espin086/project-template
           upstream_branch: main
-          pr_title: "chore(template): sync with csuf-fullerton"
+          pr_title: "chore(template): sync with project-template"
           pr_labels: "skip-openspec,skip-changelog,template-sync"
-          pr_commit_msg: "chore(template): sync with csuf-fullerton"
+          pr_commit_msg: "chore(template): sync with project-template"
           is_pr_cleanup: true

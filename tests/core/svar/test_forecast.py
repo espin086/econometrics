@@ -5,8 +5,8 @@ from __future__ import annotations
 import numpy as np
 from scipy import stats
 
-from csuf_fullerton.core.svar.data import deterministic
-from csuf_fullerton.core.svar.forecast import clark_west, clark_west_stat
+from econometrics.core.svar.data import deterministic
+from econometrics.core.svar.forecast import clark_west, clark_west_stat
 from tests.core.svar.sim import block_dgp
 
 

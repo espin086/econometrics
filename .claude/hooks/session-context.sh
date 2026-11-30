@@ -9,7 +9,7 @@ if [ -d openspec/changes ]; then
   active="$(ls -1 openspec/changes 2>/dev/null | grep -v '^archive$' | tr '\n' ' ')"
 fi
 cat <<MSG
-[csuf-fullerton harness] branch=${branch}. Active OpenSpec changes: ${active:-none}.
+[econometrics harness] branch=${branch}. Active OpenSpec changes: ${active:-none}.
 Procedures are skills: /propose /ship /review-pr /release. Hard rules: CLAUDE.md.
 MSG
 exit 0

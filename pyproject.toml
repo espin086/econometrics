@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "csuf-fullerton"
+name = "econometrics"
 dynamic = ["version"]
 description = "Block-exogenous SVAR estimation with theory-plus-data exogeneity screening for small open economies."
 readme = "README.md"
@@ -33,29 +33,33 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# Panel, IV and difference-in-differences estimators (core/panel.py, iv.py, did.py).
+panel = ["linearmodels>=6.0"]
 dev = [
+  "econometrics[panel]",
   "pytest>=9.1.1",
   "pytest-cov>=7.1.0",
   "ruff>=0.16.10",
   "mypy>=2.4.0",
   "pip-audit>=2.10.1",
   "pre-commit>=4.6.2",
+  "PyYAML>=6.0",  # parse workflow contracts in release tests
 ]
 
 [project.scripts]
-csuf-fullerton = "csuf_fullerton.cli.main:app"
+econometrics = "econometrics.cli.main:app"
 
 [project.urls]
-Homepage = "https://github.com/espin086/template-python-cli"
-Issues = "https://github.com/espin086/template-python-cli/issues"
-Changelog = "https://github.com/espin086/template-python-cli/blob/main/CHANGELOG.md"
-Source = "https://github.com/espin086/template-python-cli"
+Homepage = "https://github.com/espin086/econometrics"
+Issues = "https://github.com/espin086/econometrics/issues"
+Changelog = "https://github.com/espin086/econometrics/blob/main/CHANGELOG.md"
+Source = "https://github.com/espin086/econometrics"
 
 [tool.hatch.version]
-path = "src/csuf_fullerton/__about__.py"
+path = "src/econometrics/__about__.py"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/csuf_fullerton"]
+packages = ["src/econometrics"]
 
 [tool.hatch.build.targets.sdist]
 # Project context is design history, not distributable code.
@@ -69,7 +73,7 @@ markers = [
 ]
 
 [tool.coverage.run]
-source = ["csuf_fullerton"]
+source = ["econometrics"]
 branch = true
 
 [tool.coverage.report]
@@ -98,10 +102,10 @@ extend-immutable-calls = ["typer.Argument", "typer.Option"]
 
 [tool.mypy]
 python_version = "3.11"
-packages = ["csuf_fullerton"]
+packages = ["econometrics"]
 strict = true
 warn_unreachable = true
 
 [[tool.mypy.overrides]]
-module = ["statsmodels.*", "scipy.*", "matplotlib.*", "pandas.*", "keyring.*"]
+module = ["statsmodels.*", "scipy.*", "matplotlib.*", "pandas.*", "keyring.*", "linearmodels.*"]
 ignore_missing_imports = true

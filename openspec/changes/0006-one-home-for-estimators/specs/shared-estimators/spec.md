@@ -112,5 +112,5 @@ stability report to `core/svar` without changing any existing result.
 - **THEN** every accepted impulse response SHALL satisfy every declared sign at every restricted horizon
 
 #### Scenario: Replication suite is unchanged
-- **WHEN** `csuf-fullerton replicate --suite fast` runs after the merge
+- **WHEN** `econometrics replicate --suite fast` runs after the merge
 - **THEN** every case SHALL pass with the tolerances it had before

@@ -2,5 +2,5 @@
 services:
   app:
     build: .
-    image: espin086/csuf-fullerton:local
+    image: espin086/econometrics:local
     command: ["--help"]

@@ -8,15 +8,15 @@ This is a planning-only change; code starts after the planning PR merges.
 ## Outcome
 
 ```
-pip install "csuf-fullerton @ git+https://github.com/espin086/econometrics@v0.2.0"
-pip install "csuf-fullerton[panel] @ git+https://github.com/espin086/econometrics@v0.2.0"
+pip install "econometrics @ git+https://github.com/espin086/econometrics@v0.2.0"
+pip install "econometrics[panel] @ git+https://github.com/espin086/econometrics@v0.2.0"
 ```
 
 ```python
-from csuf_fullerton.core.regression import regress
-from csuf_fullerton.core.panel import fit_panel, hausman
-from csuf_fullerton.core.did import did
-from csuf_fullerton.core.svar.estimate import fit_block_var
+from econometrics.core.regression import regress
+from econometrics.core.panel import fit_panel, hausman
+from econometrics.core.did import did
+from econometrics.core.svar.estimate import fit_block_var
 ```
 
 This package holds the one tested implementation of each estimator. Other projects install a
@@ -39,6 +39,13 @@ and no statement of which modules are public.
 
 ## What changes
 
+0. **The package is renamed from `csuf-fullerton` to `econometrics`** before anything else
+   moves: distribution, import package (`src/econometrics/`), console command, image name,
+   docs and tests. It now matches the repository. Nothing was ever released under the old
+   name, so there is no alias and no compatibility shim.
+   The name `econometrics` on PyPI belongs to an unrelated project, so this package installs
+   from a git tag only. If #22 goes ahead, the distribution needs a second, free name there
+   (`pyeconometrics` was free on 2026-11-30) while the import stays `econometrics`.
 1. **Estimators move in.** New pure modules under `core/`: `regression`, `diagnostics`,
    `panel`, `iv`, `did`, `timeseries` (ARIMA, VECM). The kit's VAR additions that `core/svar`
    lacks (Granger test, sign restrictions, long-run impact, stability report) merge into
@@ -67,14 +74,12 @@ and no statement of which modules are public.
 
 ## Open decisions for the maintainer
 
-1. **Name.** The distribution is `csuf-fullerton` and the import is `csuf_fullerton`. Once
-   other projects import it, a rename breaks them. Decide before task 9 whether to keep the
-   name or rename (the repository is already `econometrics`). The plan assumes the name is kept.
+1. **Name. Decided 2026-11-30: `econometrics`**, installed from git. See "What changes", item 0.
 2. **`sobres` and PyPI.** `sobres` publishes to PyPI, and PyPI rejects an upload whose metadata
-   has a direct URL dependency, in extras as well. So `sobres` can take this package as a
-   normal dependency only after #22 puts it on PyPI. Until then a git install can only live in
-   a requirements file, outside the published metadata. Recommended: finish #22 first, then
-   change `sobres`.
+   has a direct URL dependency, in extras as well. With a git-only package there are two ways:
+   (a) `sobres` lists the git tag in a requirements file, outside its published metadata, and
+   `pip install sobres` alone does not bring the estimators; or (b) #22 publishes this package
+   to PyPI under a free distribution name and `sobres` depends on that. Recommended: (b).
 3. **Archive list.** Recommended: archive `econometrics-notebooks-2024` after task 6 covers its
    script. Keep `jjutils` (data handling; its regression and panel classes import this
    package) and `Econ` (a book scaffold with no estimator code).

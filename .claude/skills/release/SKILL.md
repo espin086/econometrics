@@ -12,11 +12,11 @@ use the standard PR template. An active change folder alone is insufficient auth
 # /release <x.y.z>
 
 1. On `main`, pulled. `git switch -c release/v$0`.
-2. `src/csuf_fullerton/__about__.py`: `__version__ = "$0"`.
+2. `src/econometrics/__about__.py`: `__version__ = "$0"`.
 3. `CHANGELOG.md`: rename `[Unreleased]` to `[$0] - <today>`, add an empty `[Unreleased]`
    above, update the two link refs at the bottom.
 4. `pytest tests/test_packaging.py tests/test_release_script.py -q` and
    `python .github/scripts/changelog_section.py $0`.
 5. Commit `release: v$0`, push, `gh pr create --title "release: v$0"`.
-6. Tell the user: merging publishes to PyPI, Docker Hub, GHCR and creates the GitHub release
-   only if `RELEASE_ENABLED=true` (see `docs/RELEASING.md`).
+6. Tell the user: merging creates the tag and the GitHub release with the wheel and sdist
+   attached. Nothing goes to PyPI or a container registry (see `docs/RELEASING.md`).

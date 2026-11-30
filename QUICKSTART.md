@@ -13,11 +13,11 @@ Contents: [1. Install](#1-install) · [2. Nicaragua](#2-nicaragua-block-exogenou
 Python 3.11 or later.
 
 ```
-git clone https://github.com/espin086/csuf-fullerton.git
-cd csuf-fullerton
+git clone https://github.com/espin086/econometrics.git
+cd econometrics
 make install                       # .venv, editable install, dev tools, pre-commit hooks
-source .venv/bin/activate          # puts csuf-fullerton on PATH
-csuf-fullerton --version
+source .venv/bin/activate          # puts econometrics on PATH
+econometrics --version
 ```
 
 Without `make`: `python3 -m venv .venv && .venv/bin/python -m pip install -e ".[dev]"`.
@@ -26,7 +26,7 @@ A FRED API key is optional. Without one, `fetch` uses FRED's public CSV download
 (stored in the OS keychain, never printed or written to outputs):
 
 ```
-csuf-fullerton init
+econometrics init
 ```
 
 You only need network access to re-download data. Everything else runs offline on `data/`.
@@ -50,11 +50,11 @@ That runs `scripts/reproduce_nicaragua.sh results/nicaragua` (about two minutes)
 **Step by step**, if you want to see each stage:
 
 ```
-csuf-fullerton fetch examples/nicaragua/data.toml --out data/nicaragua.csv
-csuf-fullerton screen data/nicaragua.csv examples/nicaragua/theory.toml --max-lags 4 --out results/nicaragua/screen
-csuf-fullerton screen data/nicaragua.csv examples/nicaragua/theory.toml --lags 4 --out results/nicaragua/screen_p4
-csuf-fullerton svar data/nicaragua.csv --foreign ffr,us_ip,commodity,ni_er --domestic ni_ip,ni_cpi,ni_m2 --lags 4 --seasonal --dmax 2 --draws 1000 --bands hall --out results/nicaragua/svar_recommended_p4
-csuf-fullerton svar data/nicaragua.csv --foreign ffr,us_ip,commodity --domestic ni_ip,ni_cpi,ni_m2,ni_er --lags 1 --seasonal --dmax 2 --draws 1000 --bands hall --out results/nicaragua/svar_thesis_p1
+econometrics fetch examples/nicaragua/data.toml --out data/nicaragua.csv
+econometrics screen data/nicaragua.csv examples/nicaragua/theory.toml --max-lags 4 --out results/nicaragua/screen
+econometrics screen data/nicaragua.csv examples/nicaragua/theory.toml --lags 4 --out results/nicaragua/screen_p4
+econometrics svar data/nicaragua.csv --foreign ffr,us_ip,commodity,ni_er --domestic ni_ip,ni_cpi,ni_m2 --lags 4 --seasonal --dmax 2 --draws 1000 --bands hall --out results/nicaragua/svar_recommended_p4
+econometrics svar data/nicaragua.csv --foreign ffr,us_ip,commodity --domestic ni_ip,ni_cpi,ni_m2,ni_er --lags 1 --seasonal --dmax 2 --draws 1000 --bands hall --out results/nicaragua/svar_thesis_p1
 ```
 
 The `fetch` line re-downloads the data and is optional; the IMF revises series, so a fresh
@@ -88,25 +88,25 @@ bootstrap and MCMC draws in about five minutes; its bands will differ from the r
 
 ```
 # 0. Data (optional: the committed files reproduce the report exactly)
-csuf-fullerton fetch examples/brazil/data.toml --out data/brazil.csv
-csuf-fullerton trade-weights --country BRA --partners us=USA,cn=CHN --out data/brazil_trade.csv
+econometrics fetch examples/brazil/data.toml --out data/brazil.csv
+econometrics trade-weights --country BRA --partners us=USA,cn=CHN --out data/brazil_trade.csv
 
 # 1. Exogeneity and lag order: the screen, at the criteria's choice and at p = 2 and 6
-csuf-fullerton screen data/brazil.csv examples/brazil/theory.toml --max-lags 6 --start 1999-07 --end 2019-12 --out results/brazil/screen_it
-csuf-fullerton screen data/brazil.csv examples/brazil/theory.toml --lags 2 --start 1999-07 --end 2019-12 --out results/brazil/screen_it_p2
-csuf-fullerton screen data/brazil.csv examples/brazil/theory.toml --lags 6 --start 1999-07 --end 2019-12 --out results/brazil/screen_it_p6
+econometrics screen data/brazil.csv examples/brazil/theory.toml --max-lags 6 --start 1999-07 --end 2019-12 --out results/brazil/screen_it
+econometrics screen data/brazil.csv examples/brazil/theory.toml --lags 2 --start 1999-07 --end 2019-12 --out results/brazil/screen_it_p2
+econometrics screen data/brazil.csv examples/brazil/theory.toml --lags 6 --start 1999-07 --end 2019-12 --out results/brazil/screen_it_p6
 
 # 2. M0: constant baseline and parameter stability (Chow at 2009-01, sup-LR over all dates)
-csuf-fullerton tvsvar data/brazil.csv --model m0 --foreign commodity,us_act,cn_act,ffr --domestic br_ip,br_cpi,br_selic,br_er --lags 4 --seasonal --start 1999-07 --end 2019-12 --break 2009-01 --out results/brazil/m0_p4
+econometrics tvsvar data/brazil.csv --model m0 --foreign commodity,us_act,cn_act,ffr --domestic br_ip,br_cpi,br_selic,br_er --lags 4 --seasonal --start 1999-07 --end 2019-12 --break 2009-01 --out results/brazil/m0_p4
 
 # 3. M1: trade-weighted SVAR, IRFs at 2000, 2009 and 2019 weights
-csuf-fullerton tvsvar data/brazil.csv --model m1 --foreign commodity,us_act,cn_act,ffr --domestic br_ip,br_cpi,br_selic,br_er --trade data/brazil_trade.csv --partners us=us_act,cn=cn_act --headline br_ip:cn_act,br_ip:us_act,br_cpi:cn_act,br_er:cn_act --lags 4 --seasonal --start 1999-07 --end 2019-12 --frozen-years 2000,2009,2019 --draws 1000 --out results/brazil/m1_p4
+econometrics tvsvar data/brazil.csv --model m1 --foreign commodity,us_act,cn_act,ffr --domestic br_ip,br_cpi,br_selic,br_er --trade data/brazil_trade.csv --partners us=us_act,cn=cn_act --headline br_ip:cn_act,br_ip:us_act,br_cpi:cn_act,br_er:cn_act --lags 4 --seasonal --start 1999-07 --end 2019-12 --frozen-years 2000,2009,2019 --draws 1000 --out results/brazil/m1_p4
 
 # 4. M2: kernel drift check
-csuf-fullerton tvsvar data/brazil.csv --model m2 --foreign commodity,us_act,cn_act,ffr --domestic br_ip,br_cpi,br_selic,br_er --trade data/brazil_trade.csv --partners us=us_act,cn=cn_act --headline br_ip:cn_act,br_ip:us_act --lags 2 --no-trend --seasonal --bandwidth-exp 0.7 --start 1999-07 --end 2019-12 --out results/brazil/m2_p2
+econometrics tvsvar data/brazil.csv --model m2 --foreign commodity,us_act,cn_act,ffr --domestic br_ip,br_cpi,br_selic,br_er --trade data/brazil_trade.csv --partners us=us_act,cn=cn_act --headline br_ip:cn_act,br_ip:us_act --lags 2 --no-trend --seasonal --bandwidth-exp 0.7 --start 1999-07 --end 2019-12 --out results/brazil/m2_p2
 
 # 5. M3: TVP-VAR with stochastic volatility on a four-variable system
-csuf-fullerton tvsvar data/brazil.csv --model m3 --foreign commodity,us_act,cn_act,ffr --domestic br_ip,br_cpi,br_selic,br_er --m3-vars us_act,cn_act,br_ip,br_cpi --m3-yoy br_ip,br_cpi --m3-lags 2 --headline br_ip:cn_act,br_ip:us_act --irf-dates 2002-06,2009-06,2019-06 --start 1999-07 --end 2019-12 --out results/brazil/m3
+econometrics tvsvar data/brazil.csv --model m3 --foreign commodity,us_act,cn_act,ffr --domestic br_ip,br_cpi,br_selic,br_er --m3-vars us_act,cn_act,br_ip,br_cpi --m3-yoy br_ip,br_cpi --m3-lags 2 --headline br_ip:cn_act,br_ip:us_act --irf-dates 2002-06,2009-06,2019-06 --start 1999-07 --end 2019-12 --out results/brazil/m3
 ```
 
 `scripts/reproduce_brazil.sh` also runs M1 at p = 2 and 6, the `star` variant, and the sample
@@ -127,7 +127,7 @@ What to look for:
 Before trusting any estimator, check it reproduces known answers.
 
 ```
-csuf-fullerton replicate --list            # every case, and a check that each model has all three kinds
+econometrics replicate --list            # every case, and a check that each model has all three kinds
 make replicate                             # fast suite, about a minute (also part of make check and CI)
 make replicate-full                        # adds the Monte Carlo and long MCMC cases, about an hour
 ```

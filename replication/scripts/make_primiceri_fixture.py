@@ -15,7 +15,7 @@ import math
 from collections import defaultdict
 from pathlib import Path
 
-from csuf_fullerton.data.adapters import fred
+from econometrics.data.adapters import fred
 
 OUT = Path("replication/fixtures/primiceri_us.csv")
 

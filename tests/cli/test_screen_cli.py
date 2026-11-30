@@ -8,7 +8,7 @@ from pathlib import Path
 import pandas as pd
 from typer.testing import CliRunner
 
-from csuf_fullerton.cli.main import app
+from econometrics.cli.main import app
 from tests.core.svar.sim import block_dgp
 
 runner = CliRunner()

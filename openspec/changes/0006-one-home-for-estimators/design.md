@@ -62,7 +62,7 @@ Removing or renaming one fails unless the major version in `__about__.py` also r
 
 Rejected: an `__all__`-only rule. It does not catch a removed function, only an unlisted one.
 
-Rejected: a flat `csuf_fullerton.api` module re-exporting everything. It doubles every import
+Rejected: a flat `econometrics.api` module re-exporting everything. It doubles every import
 path and hides which module owns a function.
 
 ## Release on GitHub
@@ -96,3 +96,32 @@ the last port, and the consumer document follows the release so it can name a re
 `statsmodels>=0.14.2` and Python 3.11, so `jjutils` has to lift those pins in the same change
 that adds the import. Its plots (residual histogram, Q-Q, leverage) stay in `jjutils`; this
 package returns numbers, not figures.
+
+## Diverged VAR pairs (task 7)
+
+Rule: this package's version wins unless a kit test would fail against it, and no existing
+`core/svar` behavior changes. Each pair was read side by side. In all eight the numbers are the
+same; the kit forked the call surface (defaults, a seed in place of a generator, its own result
+record). No kit test fails on a number, so `core/svar` is kept as it is in every row.
+
+| Name | What differs | Kept |
+|---|---|---|
+| `deterministic` | Kit: `deterministic(n, kind)` with `"n"` (no terms), `"c"`, `"ct"`. Here: `deterministic(nobs, trend, season, period)`, always a constant, optional trend and centred seasonal dummies. The `"c"` and `"ct"` columns are identical. | `core/svar`. The kit loses nothing but `"n"`, which is an empty `(T, 0)` array passed as `det`. The kit has no seasonal dummies. |
+| `integration_order` | Kit calls its `stationarity` helper, which drops NaN before testing, and takes `trend` and `alpha` by keyword only. Here `_pair` runs the same `adfuller(autolag="AIC")` and `kpss(nlags="auto")` calls directly. Same p-values, same decision rule. | `core/svar` (`unitroot.py`). NaN is not dropped; `make_dataset` already gives complete rows. |
+| `lag_augmented_wald` | Argument order: kit `(y, p, dmax, cause, effect, det="c")`, here `(y, p, dmax, det, cause, effect)` with `det` an array. Kit returns `TestResult` (with `reject` and the null), here `TestStat`. Same statistic, df and p-value. | `core/svar`. |
+| `fit_block_var` | Kit accepts `det` as a string or `None` and defaults `nf=1`; here `det` is an array and `nf` is required. Kit checks the observation count before the domestic-block OLS, here after it: same condition, same error. Kit also fills a `method` label. Same coefficients and residuals. | `core/svar`. |
+| `johansen_rank` | Kit adds `small_sample` (default `True`) to switch off the Reinsel-Ahn scaling, and takes `trend` by keyword only. Here the scaling is always applied. With defaults the results are identical. | `core/svar`. The unscaled trace statistic is not offered; no kit test uses `small_sample=False`. |
+| `VarFit` | Kit gives defaults to `nparams`, `nobs`, `X`, `Y`, adds a `method` label and a `sigma_df` property (`U'U / (T - m - kp)`), and leaves arrays out of `repr` and comparison. Here every field is required and there is no `sigma_df`. | `core/svar`. `sigma_df` is a derived number (`resid.T @ resid / (nobs - X.shape[1])`, the same expression `wald_zero` uses); the kit's statsmodels parity test reads it, so the kit computes it in its adapter. Not added here because task 7 names four additions. |
+| `Bands` | Kit adds a `seed` field and field defaults, because its `bootstrap_irf` takes `seed` and builds the generator; here `bootstrap_irf` takes a `numpy.random.Generator` and positional `det`, `horizon`, `draws`. Same resampling, same percentile and Hall intervals. | `core/svar`. The caller owns the generator and records its seed. |
+| `JohansenResult` | Kit adds the `small_sample` flag and leaves `beta` out of `repr` and comparison. | `core/svar`, for the reason in the `johansen_rank` row. |
+
+The kit's tests call these functions with the kit's call surface (`fit_var(y, p)` with no `det`,
+`lag_augmented_wald(y, 1, 1, cause=..., effect=...)`, `.statistic`, `.reject`, `fit.sigma_df`).
+Those calls do not run against `core/svar` unchanged. That is the adapter the kit keeps (see the
+consumer table above), not a different result.
+
+The four additions follow the same types. `granger` returns `TestStat` and is the kit's Wald
+statistic. `long_run_impact` returns an array. `sign_restrictions` keeps the kit's `seed`
+argument and returns `SignResult` (the seed is part of the result, as in the kit). `stability`
+returns a `StabilityReport` (`max_root`, `stable`, `moduli`) in place of the kit's `TestResult`
+with a NaN p-value; `stable` is `max_root < 1`, the negation of the kit's `reject`.

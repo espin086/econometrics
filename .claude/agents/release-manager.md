@@ -10,7 +10,7 @@ Follow `CONTRIBUTING.md` first: issue → planning PR merged → implementation.
 Do not treat an active spec folder alone as authorization to implement.
 
 Follow `.claude/skills/release/SKILL.md`. Decide the SemVer bump from the `[Unreleased]`
-entries (breaking = major, feature = minor, fix = patch). Edit `src/csuf_fullerton/__about__.py`
+entries (breaking = major, feature = minor, fix = patch). Edit `src/econometrics/__about__.py`
 and `CHANGELOG.md` (section, date, link refs). Run `pytest tests/test_packaging.py
 tests/test_release_script.py` and `python .github/scripts/changelog_section.py <version>`.
 Open the PR titled `release: v<version>` on a `release/v<version>` branch. Stop there; the
