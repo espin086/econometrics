@@ -33,13 +33,17 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# Panel, IV and difference-in-differences estimators (core/panel.py, iv.py, did.py).
+panel = ["linearmodels>=6.0"]
 dev = [
+  "econometrics[panel]",
   "pytest>=9.1.1",
   "pytest-cov>=7.1.0",
   "ruff>=0.16.10",
   "mypy>=2.4.0",
   "pip-audit>=2.10.1",
   "pre-commit>=4.6.2",
+  "PyYAML>=6.0",  # parse workflow contracts in release tests
 ]
 
 [project.scripts]
@@ -103,5 +107,5 @@ strict = true
 warn_unreachable = true
 
 [[tool.mypy.overrides]]
-module = ["statsmodels.*", "scipy.*", "matplotlib.*", "pandas.*", "keyring.*"]
+module = ["statsmodels.*", "scipy.*", "matplotlib.*", "pandas.*", "keyring.*", "linearmodels.*"]
 ignore_missing_imports = true
