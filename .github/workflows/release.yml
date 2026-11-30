@@ -1,10 +1,13 @@
 name: Release
 
 # Releases are version-gated pushes to main. Bump src/<pkg>/__about__.py, add a
-# CHANGELOG entry, merge the PR. If that version is not yet on PyPI this
-# workflow re-runs CI, builds, publishes to PyPI (Trusted Publishing), pushes the
-# Docker image to Docker Hub and GHCR, and creates the GitHub release + tag.
-# One-time setup is in docs/RELEASING.md.
+# CHANGELOG entry, merge the PR. If no GitHub release exists for that version this
+# workflow re-runs CI, builds, and creates the tag and GitHub release with the wheel
+# and sdist attached (target `github`, the default). Other projects install that tag.
+#
+# Targets `testpypi` and `pypi` (manual) also publish to the index, and `pypi` pushes
+# the Docker image. They are refused until the distribution has a name this project
+# owns on PyPI. See docs/RELEASING.md.
 
 on:
   push:
@@ -14,8 +17,8 @@ on:
       target:
         description: "Where to publish"
         type: choice
-        options: [testpypi, pypi]
-        default: testpypi
+        options: [github, testpypi, pypi]
+        default: github
         required: true
 
 permissions:
@@ -42,9 +45,10 @@ jobs:
         with:
           python-version: "3.12"
       - id: check
-        name: Compare the declared version against the index
+        name: Compare the declared version against what is released
         env:
-          TARGET: ${{ inputs.target || 'pypi' }}
+          TARGET: ${{ inputs.target || 'github' }}
+          GH_TOKEN: ${{ github.token }}
           RELEASE_ENABLED: ${{ vars.RELEASE_ENABLED }}
         run: python .github/scripts/check_release.py >> "$GITHUB_OUTPUT"
       - name: Summary
@@ -98,7 +102,7 @@ jobs:
   publish-pypi:
     name: Publish to ${{ needs.decide.outputs.target }}
     needs: [decide, build]
-    if: needs.decide.outputs.publish == 'true'
+    if: needs.decide.outputs.publish == 'true' && needs.decide.outputs.target != 'github'
     runs-on: ubuntu-latest
     # The environment is the human control point. Add required reviewers to it
     # in repo settings to turn every publish into an approval gate.
@@ -166,8 +170,14 @@ jobs:
 
   github-release:
     name: Tag and create GitHub release
-    needs: [decide, publish-pypi, publish-image]
-    if: needs.decide.outputs.publish == 'true' && needs.decide.outputs.target == 'pypi'
+    needs: [decide, build, publish-pypi, publish-image]
+    # `github` releases straight from the build. `pypi` releases only after both publish
+    # jobs succeeded. `always()` keeps the skipped publish jobs from skipping this one.
+    if: >-
+      always() && needs.decide.outputs.publish == 'true' && needs.build.result == 'success'
+      && (needs.decide.outputs.target == 'github'
+      || (needs.decide.outputs.target == 'pypi' && needs.publish-pypi.result == 'success'
+      && needs.publish-image.result == 'success'))
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -208,6 +218,6 @@ jobs:
           {
             echo "### No release"
             echo ""
-            echo "Version \`${{ needs.decide.outputs.version }}\` already exists on the index (or RELEASE_ENABLED is not true)."
+            echo "Version \`${{ needs.decide.outputs.version }}\` is already released (or RELEASE_ENABLED is not true for PyPI)."
             echo "Bump \`src/econometrics/__about__.py\` and add a \`CHANGELOG.md\` entry to publish."
           } >> "$GITHUB_STEP_SUMMARY"

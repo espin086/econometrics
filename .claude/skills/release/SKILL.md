@@ -18,5 +18,5 @@ use the standard PR template. An active change folder alone is insufficient auth
 4. `pytest tests/test_packaging.py tests/test_release_script.py -q` and
    `python .github/scripts/changelog_section.py $0`.
 5. Commit `release: v$0`, push, `gh pr create --title "release: v$0"`.
-6. Tell the user: merging publishes to PyPI, Docker Hub, GHCR and creates the GitHub release
-   only if `RELEASE_ENABLED=true` (see `docs/RELEASING.md`).
+6. Tell the user: merging creates the tag and the GitHub release with the wheel and sdist
+   attached. Nothing goes to PyPI or a container registry (see `docs/RELEASING.md`).
