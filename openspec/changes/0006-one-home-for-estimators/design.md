@@ -1,0 +1,93 @@
+# Design: one home for econometrics estimators
+
+## How the overlap was measured
+
+For each pair of code bases, every public top-level function and class was parsed with `ast`,
+its docstring removed, and its body unparsed to normalized source. Names present in both were
+compared with `difflib.SequenceMatcher`. This finds copies that kept their names. It does not
+find the same method written under another name, so the `jjutils` row is by inspection.
+
+| Pair | Public names (A / B) | Same name | Identical | 0.75 to 0.99 | Below 0.75 |
+|---|---|---|---|---|---|
+| kit time series and diagnostics / `core/svar` | 55 / 65 | 28 | 13 | 7 | 8 |
+| kit (all modules) / `sobres` regression, time series, forecast, factors | 199 / 49 | 9 | 2 | 0 | 7 |
+| this package `core` / the same `sobres` modules | 160 / 49 | 3 | 0 | 0 | 3 |
+| `jjutils` regression and panel / kit | 4 / 199 | 0 | 0 | 0 | 0 |
+
+The eight diverged kit-versus-`core/svar` names are the functions `deterministic`, `integration_order`,
+`lag_augmented_wald`, `fit_block_var` and `johansen_rank`, and the records `VarFit`, `Bands` and
+`JohansenResult`. Task 7 reads each pair and records which behavior is kept.
+
+The `sobres` forecasting `fit_var` scored 0.03 and 0.04 against both VAR implementations. It
+estimates a ridge or Minnesota-prior VAR on scaled returns and is out of scope.
+
+## Module layout
+
+```
+core/
+  regression.py    OLS/WLS/GLS/FGLS with classical, HC and HAC errors; logit/probit; VIF
+  diagnostics.py   RESET, Breusch-Pagan, White, Durbin-Watson, Breusch-Godfrey, Jarque-Bera,
+                   Cook's distance, Ljung-Box, ARCH-LM, ADF/KPSS/Phillips-Perron, Engle-Granger
+  panel.py         pooled, fixed and random effects; Hausman, Mundlak, Wooldridge, Pesaran CD
+  iv.py            2SLS with first-stage and overidentification tests; 3SLS
+  did.py           2x2 DiD, event study, sharp RD
+  timeseries.py    ARIMA and VECM fits
+  svar/            existing; gains granger, sign_restrictions, long_run_impact, stability
+```
+
+Unit-root and Johansen code already lives in `core/svar/unitroot.py`. `diagnostics.py` imports
+it instead of holding a second copy.
+
+All of it is `core/`: frames and arrays in, frozen dataclasses out, no I/O, no logging. The
+existing layering test covers the new files without change.
+
+## Dependencies
+
+`statsmodels` is already a runtime dependency. `linearmodels` goes in a new extra:
+
+```toml
+[project.optional-dependencies]
+panel = ["linearmodels>=6.0"]
+```
+
+`panel.py`, `iv.py` and `did.py` import it inside the function that needs it and raise a
+message naming the extra when it is missing. The `dev` extra includes `panel` so CI runs every test.
+
+## Public surface
+
+`docs/PUBLIC_API.md` lists modules, one per line, in a fenced block. A test reads the block,
+imports each module, and compares its public names with a committed snapshot
+(`tests/fixtures/public_api.json`). Adding a name updates the snapshot in the same commit.
+Removing or renaming one fails unless the major version in `__about__.py` also rises.
+
+Rejected: an `__all__`-only rule. It does not catch a removed function, only an unlisted one.
+
+Rejected: a flat `csuf_fullerton.api` module re-exporting everything. It doubles every import
+path and hides which module owns a function.
+
+## Release on GitHub
+
+The existing `release.yml` creates the tag and GitHub release only after a PyPI publish. Until
+#22 is done there is no PyPI publisher, so a version bump would fail at that job. This change
+adds a `github` target to the workflow's manual input: it runs the same CI gate and build, skips
+both publish jobs, and creates the tag and release with the built files attached. The PyPI path
+is unchanged.
+
+Rejected: tagging by hand. It skips the CI gate the release is supposed to prove.
+
+Rejected: GitHub Packages. It has no Python package registry.
+
+## Order of the ports
+
+Regression and diagnostics first, because panel, IV and DiD tests use them. The VAR merge is
+last among the ports because it touches code the replication suite covers. The release follows
+the last port, and the consumer document follows the release so it can name a real tag.
+
+## What each consumer does afterwards (tracked in its own repository)
+
+| Consumer | Deletes | Keeps |
+|---|---|---|
+| kit (`econkit`) | bodies of regression, panel, iv, did, diagnostics, timeseries | its command line, calculation records, workflow, and all theory modules; the deleted modules become imports of this package, pinned by tag in the plugin's requirements file |
+| `sobres` | `core/regression.py` body, `newey_west_lags`, stationarity tests | its error types and result records as thin adapters; the forecasting VAR; GARCH |
+| `jjutils` | `regression.py`, `panel.py`, `base_regression.py` | data handling, SQLite, Excel, CSV, k-means |
+| `econometrics-notebooks-2024` | whole repository archived | the Wooldridge data stays readable in the archive |
