@@ -89,5 +89,10 @@ the last port, and the consumer document follows the release so it can name a re
 |---|---|---|
 | kit (`econkit`) | bodies of regression, panel, iv, did, diagnostics, timeseries | its command line, calculation records, workflow, and all theory modules; the deleted modules become imports of this package, pinned by tag in the plugin's requirements file |
 | `sobres` | `core/regression.py` body, `newey_west_lags`, stationarity tests | its error types and result records as thin adapters; the forecasting VAR; GARCH |
-| `jjutils` | `regression.py`, `panel.py`, `base_regression.py` | data handling, SQLite, Excel, CSV, k-means |
+| `jjutils` | the statsmodels and linearmodels calls inside `regression.py` and `panel.py`; `base_regression.py` | its `RegressionAnalysis` and panel classes as thin wrappers that call this package, pinned by tag in `requirements.txt`; data handling, SQLite, Excel, CSV, k-means |
 | `econometrics-notebooks-2024` | whole repository archived | the Wooldridge data stays readable in the archive |
+
+`jjutils` pins `pandas==1.5.3` and `statsmodels==0.12.2`. This package needs `pandas>=2.2`,
+`statsmodels>=0.14.2` and Python 3.11, so `jjutils` has to lift those pins in the same change
+that adds the import. Its plots (residual histogram, Q-Q, leverage) stay in `jjutils`; this
+package returns numbers, not figures.

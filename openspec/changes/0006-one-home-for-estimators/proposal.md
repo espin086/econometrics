@@ -59,7 +59,7 @@ and no statement of which modules are public.
 
 - Economic theory calculators (micro, macro, games, decision theory). They are not
   econometrics and stay in the kit.
-- Data handling helpers. They stay in `jjutils`.
+- Data handling helpers. They stay in `jjutils`, which imports this package for estimation.
 - The portfolio forecasting VAR in `sobres` (ridge and Minnesota BVAR on scaled returns). It
   shares 3% of its body with `fit_var` here and is a different estimator.
 - The PyPI release (#22). This change needs only the git tag.
@@ -76,7 +76,8 @@ and no statement of which modules are public.
    a requirements file, outside the published metadata. Recommended: finish #22 first, then
    change `sobres`.
 3. **Archive list.** Recommended: archive `econometrics-notebooks-2024` after task 6 covers its
-   script. Keep `jjutils` (data handling) and `Econ` (a book scaffold with no estimator code).
+   script. Keep `jjutils` (data handling; its regression and panel classes import this
+   package) and `Econ` (a book scaffold with no estimator code).
 
 ## Risks and rollback
 
