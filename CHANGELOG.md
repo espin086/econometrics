@@ -7,6 +7,10 @@ release yet creates the tag and the release (see `docs/RELEASING.md`).
 
 ## [Unreleased]
 
+### Documentation
+
+- README rewritten value first: why it matters, what you can do with it, then setup (#34).
+
 ## [0.2.0] - 2026-11-30
 
 ### Changed
