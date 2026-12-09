@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.svg" alt="econometrics: justify the foreign/domestic split, then estimate the shock" width="100%">
+  <img src="docs/assets/banner.svg" alt="econometrics: test which variables are exogenous before you estimate the SVAR" width="100%">
 </p>
 
 **Helps students and applied economists show which outside variables a small economy can be treated as independent of, then measure how foreign shocks move its output and prices, with every result rebuildable from code.**
@@ -10,13 +10,14 @@
 
 ## Why it matters
 
-Papers on small open economies, such as ECON 505 research papers and M.A. VAR theses at CSUF, usually
+Many papers on small open economies, such as ECON 505 research papers and M.A. VAR theses at CSUF,
 assume that foreign variables (US interest rates, world commodity prices) are not moved by the home
 economy. Standard and recursive SVARs are easy in EViews or Stata. The block-exogenous SVAR that
 encodes this assumption (Cushman and Zha 1997) is not, and neither tool helps a researcher defend the
 foreign/domestic split to a committee. The usual test also misleads on data in levels: in a simulation
-in this repository, the standard Wald test rejects a true restriction 37 percent of the time at a
-nominal 5 percent. This package runs the better test, ranks every admissible split, and estimates the
+in this repository (an I(1) simulation, T = 150, 300 draws; see
+[design.md section 6](openspec/changes/0004-exogeneity-screening/design.md#6-validation)), the standard Wald
+test rejects a true restriction 37 percent of the time at a nominal 5 percent. This package runs the better test, ranks every admissible split, and estimates the
 SVAR for the one you choose.
 
 ## What you can do with it
@@ -25,10 +26,10 @@ SVAR for the one you choose.
 |---|---|
 | Defend which variables are foreign | A ranked list of every split your theory allows, with theory grade and statistical verdict kept separate, a recommendation and a runner-up |
 | Measure how a foreign shock moves home output and prices | Impulse responses with confidence bands, variance decompositions and block-exogeneity tests for the split you pick |
-| Find out whether transmission changed when trade partners changed | Four time-varying models, each tested against the one before, with responses frozen at early and late trade weights |
+| Find out whether transmission changed when trade partners changed | Three time-varying models (M1 to M3), checked first with stability tests (M0), with responses frozen at early and late trade weights |
 | Skip the manual data cleanup | One command that pulls FRED and IMF series from a recipe file into one aligned table, plus annual trade weights by partner |
 | Trust the estimators | A replication suite that checks every estimator against simulated known answers, reference software and published results |
-| Rerun a result exactly | A `run.json` beside every output with the input file's hash, every setting, the seed and the package version |
+| Rerun a result exactly | A `run.json` beside each `screen`, `svar` and `tvsvar` output with the input file's hash, every setting, the seed and the package version |
 | Reuse the estimators in your own project | Importable regression, panel, instrumental-variable, difference-in-differences, diagnostic and time-series functions |
 | Study another country | Copy the Nicaragua example, edit one data recipe and one theory file |
 
@@ -37,8 +38,9 @@ SVAR for the one you choose.
 When China replaced the United States as Brazil's largest trading partner, how much more did Brazil's
 output respond to Chinese activity? The first panel shows the answer from the Brazil report: the change
 in the response of industrial production, using 2009 and 2019 trade weights against 2000, with 68 percent
-bands. With 2019 weights the peak response to a one standard deviation Chinese shock is 1.80 percent,
-against 0.69 percent with 2000 weights.
+bands. At month 8 the 2019 response is 1.93 points higher than the 2000 response (68 percent band 1.92 to
+2.70). For context, the peak response to a one standard deviation Chinese shock is 1.80 percent with 2019
+weights and 0.69 percent with 2000 weights.
 
 ![Change in Brazil's responses to Chinese and US activity under 2009 and 2019 trade weights, against 2000](reports/brazil/outputs/m1_p4/frozen_diff.png)
 
@@ -198,7 +200,7 @@ examples/{nicaragua,brazil}/        data recipes and theory files
 reports/{nicaragua,brazil}/         reports and committed outputs
 replication/                        cases, pinned fixtures and the scripts that make them
 scripts/reproduce_*.sh              rebuild a report's outputs from code
-openspec/changes/                   0002 (estimator), 0004 (screening), 0005 (time-varying) specs
+openspec/changes/                   0002 (estimator), 0004 (screening), 0005 (time-varying), 0006 (estimator home) specs
 ```
 
 ### Contributing
